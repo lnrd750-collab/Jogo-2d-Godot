@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bqi8645ktbc34"]
+
+[ext_resource type="Script" uid="uid://cymw00vjko0vp" path="res://character_body_2d.gd" id="1_t6lng"]
+[ext_resource type="Texture2D" uid="uid://cvbk0aq265my6" path="res://Agent Mike/1 - Agent_Mike_Hurt (32 x 32).png" id="2_4cvuw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_04pw2"]
+radius = 3.0
+height = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6lng"]
+size = Vector2(347.375, 95)
+
+[sub_resource type="Texture2DRD" id="Texture2DRD_4cvuw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2eoc"]
+size = Vector2(39, 39)
+
+[node name="Node2D" type="Node2D" unique_id=467281213]
+position = Vector2(574, 313)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=181865173]
+position = Vector2(-390, -219)
+script = ExtResource("1_t6lng")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1976210161]
+position = Vector2(-158, 57)
+shape = SubResource("CapsuleShape2D_04pw2")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1195722355]
+texture_filter = 1
+position = Vector2(-158, 45)
+texture = ExtResource("2_4cvuw")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D/Sprite2D" unique_id=930164298]
+limit_left = 0
+limit_top = 0
+limit_right = 350
+limit_bottom = 250
+position_smoothing_enabled = true
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=241862757]
+position = Vector2(478, 286)
+limit_left = 0
+limit_top = 0
+limit_right = 350
+limit_bottom = 250
+position_smoothing_enabled = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=521722675]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=163933525]
+position = Vector2(-398, -111)
+shape = SubResource("RectangleShape2D_t6lng")
+debug_color = Color(0.01766665, 0.53, 0, 0.41960785)
+
+[node name="Obstáculo" type="StaticBody2D" parent="." unique_id=1745395585]
+position = Vector2(-485, -164)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstáculo" unique_id=1334128297]
+position = Vector2(-10, 6)
+texture = SubResource("Texture2DRD_4cvuw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstáculo" unique_id=1229511765]
+position = Vector2(-17.5, -15)
+shape = SubResource("RectangleShape2D_j2eoc")
+debug_color = Color(1, 0.14999998, 0, 1)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Obstáculo" unique_id=1095166468]
+position = Vector2(108, -26)
+shape = SubResource("RectangleShape2D_j2eoc")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Obstáculo" unique_id=1294250938]
+position = Vector2(213, -40)
+shape = SubResource("RectangleShape2D_j2eoc")
+debug_color = Color(1, 0, 0, 1)
